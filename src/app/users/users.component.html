@@ -1,0 +1,28 @@
+<button (click)="loadUsers()">Show Users</button>
+
+<div *ngIf="showTable">
+  <button (click)="selectedUser={}">Add New User</button>
+
+  <table border="1" cellpadding="5" style="margin-top: 20px;">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+
+    <tr *ngFor="let u of users">
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ u.email }}</td>
+      <td>
+        <button (click)="editUser(u)">Edit</button>
+        <button (click)="deleteUser(u.id)">Delete</button>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div *ngIf="selectedUser">
+  <app-user-form [user]="selectedUser" (saved)="loadUsers(); selectedUser=null;"></app-user-form>
+</div>
